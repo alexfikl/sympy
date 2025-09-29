@@ -429,8 +429,8 @@ class exp(ExpBase, metaclass=ExpMeta):
         from sympy.functions.elementary.trigonometric import cos, sin
         re, im = self.args[0].as_real_imag()
         if deep:
-            re = re.expand(deep, **hints)
-            im = im.expand(deep, **hints)
+            re = re.expand(deep=deep, **hints)
+            im = im.expand(deep=deep, **hints)
         cos, sin = cos(im), sin(im)
         return (exp(re)*cos, exp(re)*sin)
 
@@ -886,14 +886,14 @@ class log(DefinedFunction):
         """
         sarg = self.args[0]
         if deep:
-            sarg = self.args[0].expand(deep, **hints)
+            sarg = self.args[0].expand(deep=deep, **hints)
         sarg_abs = Abs(sarg)
         if sarg_abs == sarg:
             return self, S.Zero
         sarg_arg = arg(sarg)
         if hints.get('log', False):  # Expand the log
             hints['complex'] = False
-            return (log(sarg_abs).expand(deep, **hints), sarg_arg)
+            return (log(sarg_abs).expand(deep=deep, **hints), sarg_arg)
         else:
             return log(sarg_abs), sarg_arg
 
